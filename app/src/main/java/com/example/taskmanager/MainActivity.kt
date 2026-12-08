@@ -6,7 +6,6 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.widget.*
-import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
@@ -60,11 +59,39 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        root.addView(makeText("TaskManager", 30, dark, true))
+        root.addView(
+            makeText(
+                getString(R.string.variant_name),
+                30,
+                dark,
+                true
+            )
+        )
 
         root.addView(
-            makeText("Тапсырмаларды басқару жүйесі", 16, Color.GRAY)
+            makeText(
+                "Тапсырмаларды басқару жүйесі",
+                16,
+                Color.GRAY
+            )
         )
+
+        val variantColor = when (BuildConfig.BUILD_TYPE) {
+            "debug" -> "#2563EB"
+            "staging" -> "#D97706"
+            else -> "#16A34A"
+        }
+
+        val variantInfo = makeText(
+            "Режим: ${BuildConfig.BUILD_TYPE.uppercase()}",
+            15,
+            Color.WHITE,
+            true
+        )
+
+        variantInfo.background = rounded(variantColor)
+        variantInfo.setPadding(dp(12), dp(10), dp(12), dp(10))
+        root.addView(variantInfo)
 
         statistics = makeText("", 18, blue, true)
         statistics.setPadding(dp(15), dp(20), dp(15), dp(20))
@@ -108,7 +135,7 @@ class MainActivity : AppCompatActivity() {
             .getPackageInfo(packageName, 0).versionName
 
         val footer = makeText(
-            "TaskManager • Version $version",
+            "Version $version • ${BuildConfig.BUILD_TYPE}",
             13,
             Color.GRAY
         )
@@ -116,6 +143,15 @@ class MainActivity : AppCompatActivity() {
         footer.gravity = android.view.Gravity.CENTER
         footer.setPadding(0, dp(12), 0, 0)
         root.addView(footer)
+
+        val apiInfo = makeText(
+            "API: ${BuildConfig.API_URL}",
+            11,
+            Color.GRAY
+        )
+
+        apiInfo.gravity = android.view.Gravity.CENTER
+        root.addView(apiInfo)
 
         refreshTasks()
     }

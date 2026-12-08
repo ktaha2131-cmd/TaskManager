@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+/local.properties
+/keystore.properties
+*.jks
+*.keystore
+.env
