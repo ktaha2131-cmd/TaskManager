@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("org.jlleitschuh.gradle.ktlint") version "13.1.0"
 }
 
 android {
@@ -27,8 +28,9 @@ android {
             resValue("string", "variant_name", "TaskManager DEV")
 
             buildConfigField(
-                "String", "API_URL",
-                "\"https://dev.example.com/\""
+                "String",
+                "API_URL",
+                "\"https://dev.example.com/\"",
             )
         }
 
@@ -44,8 +46,9 @@ android {
             resValue("string", "variant_name", "TaskManager TEST")
 
             buildConfigField(
-                "String", "API_URL",
-                "\"https://staging.example.com/\""
+                "String",
+                "API_URL",
+                "\"https://staging.example.com/\"",
             )
         }
 
@@ -57,13 +60,14 @@ android {
             resValue("string", "variant_name", "TaskManager")
 
             buildConfigField(
-                "String", "API_URL",
-                "\"https://api.example.com/\""
+                "String",
+                "API_URL",
+                "\"https://api.example.com/\"",
             )
 
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }

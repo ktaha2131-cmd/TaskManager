@@ -29,6 +29,9 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleDebug
 
+      - name: Kotlin Lint
+        run: ./gradlew :app:ktlintCheck
+
       - name: Android Lint
         run: ./gradlew lintDebug
 
