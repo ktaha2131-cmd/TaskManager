@@ -51,7 +51,8 @@ android {
 
         release {
             isDebuggable = false
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
 
             resValue("string", "variant_name", "TaskManager")
 

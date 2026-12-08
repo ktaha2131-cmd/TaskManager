@@ -19,3 +19,6 @@ local.properties
 *.jks
 *.keystore
 .env
+
+/app/release/
+/lab-results/
